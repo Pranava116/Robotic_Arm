@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: robotic_arm_description
+    relative_path: urdf/robotic_arm.urdf
+  srdf:
+    relative_path: config/sg90_arm.srdf
+  package_settings:
+    author_name: ""
+    author_email: ""
+    generated_timestamp: 1793241386

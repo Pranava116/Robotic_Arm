@@ -1,0 +1,302 @@
+<?xml version="1.0"?>
+<robot name="sg90_arm">
+  <!-- Geometry: STL meshes rendered directly from the OpenSCAD files (mm, scaled to m).
+       Mass: PLA, 1240 kg/m3 x 0.5 effective fill unless overridden. Servos: 9 g boxes.
+       Joint zero: upper link and forearm point straight up; gripper closed. -->
+
+  <material name="base_link_mat"><color rgba="0.55 0.55 0.58 1"/></material>
+  <material name="turntable_link_mat"><color rgba="0.85 0.85 0.88 1"/></material>
+  <material name="upper_link_mat"><color rgba="0.95 0.65 0.15 1"/></material>
+  <material name="forearm_link_mat"><color rgba="0.30 0.70 0.45 1"/></material>
+  <material name="jaw_link_mat"><color rgba="0.85 0.30 0.30 1"/></material>
+  <material name="servo_blue"><color rgba="0.1 0.2 0.7 1"/></material>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.000042 -0.000000 0.004128" rpy="0 0 0"/>
+      <mass value="0.041037"/>
+      <inertia ixx="3.133476614e-05" ixy="-3.045845422e-22" ixz="1.010775093e-08" iyy="3.175866951e-05" iyz="-3.183897367e-22" izz="6.170563330e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_base_mount.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="base_link_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_base_mount.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="turntable_link">
+    <inertial>
+      <origin xyz="-0.007672 -0.000000 0.011933" rpy="0 0 0"/>
+      <mass value="0.018169"/>
+      <inertia ixx="6.690736964e-06" ixy="-2.646305180e-23" ixz="2.132586338e-06" iyy="8.556339046e-06" iyz="-1.547511293e-23" izz="7.822389928e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_shoulder_simple_modified_sizes.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="turntable_link_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_shoulder_simple_modified_sizes.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="upper_link">
+    <inertial>
+      <origin xyz="0.000883 -0.000000 0.034811" rpy="0 0 0"/>
+      <mass value="0.013508"/>
+      <inertia ixx="1.710803808e-05" ixy="1.823268824e-18" ixz="9.960597888e-07" iyy="1.673340940e-05" iyz="2.894605990e-17" izz="9.145687271e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_shoulder_elbow_link_modified_sizes.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="upper_link_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_shoulder_elbow_link_modified_sizes.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="forearm_link">
+    <inertial>
+      <origin xyz="0.002309 0.001183 0.033885" rpy="0 0 0"/>
+      <mass value="0.012920"/>
+      <inertia ixx="1.774245528e-05" ixy="-2.584614437e-08" ixz="5.508276463e-07" iyy="1.735546238e-05" iyz="-8.878221036e-07" izz="9.174400258e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_forearm.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="forearm_link_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_forearm.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="jaw_link">
+    <inertial>
+      <origin xyz="-0.000309 0.000000 0.015924" rpy="0 0 0"/>
+      <mass value="0.008391"/>
+      <inertia ixx="5.715771284e-06" ixy="3.073589495e-24" ixz="8.711887389e-07" iyy="5.946691468e-06" iyz="-1.667872498e-23" izz="6.397856012e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_gripper_jaw.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="jaw_link_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm_description/meshes/sg90_gripper_jaw.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="base_servo">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.009000"/>
+      <inertia ixx="4.980975000e-07" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="7.661550000e-07" iyz="0.000000000e+00" izz="4.913175000e-07"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.022500 0.012200 0.022700"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.022500 0.012200 0.022700"/></geometry>
+    </collision>
+  </link>
+  <joint name="base_servo_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_servo"/>
+    <origin xyz="0.000000 0.000000 0.018850" rpy="0 0 0"/>
+  </joint>
+
+  <link name="shoulder_servo">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.009000"/>
+      <inertia ixx="4.913175000e-07" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="7.661550000e-07" iyz="0.000000000e+00" izz="4.980975000e-07"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.022700 0.012200 0.022500"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.022700 0.012200 0.022500"/></geometry>
+    </collision>
+  </link>
+  <joint name="shoulder_servo_mount" type="fixed">
+    <parent link="turntable_link"/>
+    <child link="shoulder_servo"/>
+    <origin xyz="-0.016850 0.000000 0.035750" rpy="0 0 0"/>
+  </joint>
+
+  <link name="elbow_servo">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.009000"/>
+      <inertia ixx="4.913175000e-07" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="7.661550000e-07" iyz="0.000000000e+00" izz="4.980975000e-07"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.022700 0.012200 0.022500"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.022700 0.012200 0.022500"/></geometry>
+    </collision>
+  </link>
+  <joint name="elbow_servo_mount" type="fixed">
+    <parent link="upper_link"/>
+    <child link="elbow_servo"/>
+    <origin xyz="0.001950 0.000000 0.074400" rpy="0 0 0"/>
+  </joint>
+
+  <link name="gripper_servo">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.009000"/>
+      <inertia ixx="4.913175000e-07" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="7.661550000e-07" iyz="0.000000000e+00" izz="4.980975000e-07"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.022700 0.012200 0.022500"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.022700 0.012200 0.022500"/></geometry>
+    </collision>
+  </link>
+  <joint name="gripper_servo_mount" type="fixed">
+    <parent link="forearm_link"/>
+    <child link="gripper_servo"/>
+    <origin xyz="0.003450 0.000000 0.054400" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="base_rotation_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="turntable_link"/>
+    <origin xyz="-0.005500 0.000000 0.034200" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.1765" velocity="10.47"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="turntable_link"/>
+    <child link="upper_link"/>
+    <origin xyz="0.000000 0.000000 0.030250" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.1765" velocity="10.47"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="-0.013300 0.000000 0.080000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.1765" velocity="10.47"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <joint name="gripper_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="jaw_link"/>
+    <origin xyz="0.018800 0.000000 0.060000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="1.047198" effort="0.1765" velocity="10.47"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+<link name="camera_link">
+
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+            <box size="0.025 0.025 0.015"/>
+        </geometry>
+        <material name="camera_material">
+            <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+    </visual>
+
+    <collision>
+        <geometry>
+            <box size="0.025 0.025 0.015"/>
+        </geometry>
+    </collision>
+
+    <inertial>
+        <mass value="0.005"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia
+            ixx="1e-6" ixy="0" ixz="0"
+            iyy="1e-6" iyz="0"
+            izz="1e-6"/>
+    </inertial>
+
+</link>
+
+<joint name="camera_joint" type="fixed">
+    <parent link="jaw_link"/>
+    <child link="camera_link"/>
+
+    <origin xyz="0 0 0.035" rpy="0 0 0"/>
+</joint>
+<link name="camera_optical_frame"/>
+
+<joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+
+    <origin
+        xyz="0 0 0"
+        rpy="-1.5707963 0 -1.5707963"/>
+</joint>
+  <!-- Gazebo camera sensor -->
+  <gazebo reference="camera_link">
+      <sensor name="arm_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>30</update_rate>
+          <visualize>true</visualize>
+
+          <topic>/arm_camera/image</topic>
+
+          <camera>
+              <horizontal_fov>1.047</horizontal_fov>
+              <image>
+                  <width>640</width>
+                  <height>480</height>
+                  <format>R8G8B8</format>
+              </image>
+              <clip>
+                  <near>0.05</near>
+                  <far>5.0</far>
+              </clip>
+          </camera>
+      </sensor>
+  </gazebo>
+</robot>
