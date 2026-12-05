@@ -1,0 +1,123 @@
+<mujoco model="sg90_arm">
+  <default>
+    <default class="robot">
+      <default class="motor">
+        <joint />
+        <motor />
+      </default>
+      <default class="visual">
+        <geom material="visualgeom" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom material="collision_material" condim="3" contype="0" conaffinity="1" priority="1" group="1" solref="0.005 1" solimp="0.99 0.999 1e-05" friction="1 0.01 0.01" />
+      </default>
+    </default>
+  </default>
+
+  <compiler angle="radian" />
+
+  <asset>
+    <material name="base_link_mat" rgba="0.55 0.55 0.58 1" />
+    <material name="turntable_link_mat" rgba="0.85 0.85 0.88 1" />
+    <material name="upper_link_mat" rgba="0.95 0.65 0.15 1" />
+    <material name="forearm_link_mat" rgba="0.30 0.70 0.45 1" />
+    <material name="jaw_link_mat" rgba="0.85 0.30 0.30 1" />
+    <material name="servo_blue" rgba="0.1 0.2 0.7 1" />
+    <material name="camera_material" rgba="0.1 0.1 0.1 1" />
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
+    <mesh name="sg90_base_mount.stl" file="package://robotic_arm_description/meshes/sg90_base_mount.stl" />
+    <mesh name="sg90_shoulder_simple_modified_sizes.stl" file="package://robotic_arm_description/meshes/sg90_shoulder_simple_modified_sizes.stl" />
+    <mesh name="sg90_shoulder_elbow_link_modified_sizes.stl" file="package://robotic_arm_description/meshes/sg90_shoulder_elbow_link_modified_sizes.stl" />
+    <mesh name="sg90_forearm.stl" file="package://robotic_arm_description/meshes/sg90_forearm.stl" />
+    <mesh name="sg90_gripper_jaw.stl" file="package://robotic_arm_description/meshes/sg90_gripper_jaw.stl" />
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0.00000000 0.00000000 0.00000000" quat="1 0 0 0" childclass="robot">
+      <freejoint name="floating_base" />
+      <geom name="base_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="sg90_base_mount.stl" scale="0.001 0.001 0.001" class="collision" />
+      <geom name="base_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="base_link_mat" type="mesh" mesh="sg90_base_mount.stl" scale="0.001 0.001 0.001" class="visual" />
+      <body name="base_servo" pos="0.000000 0.000000 0.018850" quat="1.0 0.0 0.0 0.0">
+        <inertial pos="0.000000 0.000000 0.000000" quat="1.0 0.0 0.0 0.0" mass="0.009000" diaginertia="4.980975e-07 7.66155e-07 4.913175e-07" />
+        <geom name="base_servo_collision" pos="0 0 0" quat="1 0 0 0" type="box" size="0.01125 0.0061 0.01135" class="collision" />
+        <geom name="base_servo_visual" pos="0 0 0" quat="1 0 0 0" material="servo_blue" type="box" size="0.01125 0.0061 0.01135" class="visual" />
+      </body>
+      <body name="turntable_link" pos="-0.005500 0.000000 0.034200" quat="1.0 0.0 0.0 0.0">
+        <joint name="base_rotation_joint" type="hinge" ref="0.0" class="motor" range="-1.570796 1.570796" axis="0 0 1" />
+        <inertial pos="-0.007672 -0.000000 0.011933" quat="1.0 0.0 0.0 0.0" mass="0.018169" diaginertia="6.690736964e-06 8.556339046e-06 7.822389928e-06" />
+        <geom name="turntable_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="sg90_shoulder_simple_modified_sizes.stl" scale="0.001 0.001 0.001" class="collision" />
+        <geom name="turntable_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="turntable_link_mat" type="mesh" mesh="sg90_shoulder_simple_modified_sizes.stl" scale="0.001 0.001 0.001" class="visual" />
+        <body name="shoulder_servo" pos="-0.016850 0.000000 0.035750" quat="1.0 0.0 0.0 0.0">
+          <inertial pos="0.000000 0.000000 0.000000" quat="1.0 0.0 0.0 0.0" mass="0.009000" diaginertia="4.913175e-07 7.66155e-07 4.980975e-07" />
+          <geom name="shoulder_servo_collision" pos="0 0 0" quat="1 0 0 0" type="box" size="0.01135 0.0061 0.01125" class="collision" />
+          <geom name="shoulder_servo_visual" pos="0 0 0" quat="1 0 0 0" material="servo_blue" type="box" size="0.01135 0.0061 0.01125" class="visual" />
+        </body>
+        <body name="upper_link" pos="0.000000 0.000000 0.030250" quat="1.0 0.0 0.0 0.0">
+          <joint name="shoulder_joint" type="hinge" ref="0.0" class="motor" range="-1.570796 1.570796" axis="1 0 0" />
+          <inertial pos="0.000883 -0.000000 0.034811" quat="1.0 0.0 0.0 0.0" mass="0.013508" diaginertia="1.710803808e-05 1.67334094e-05 9.145687271e-07" />
+          <geom name="upper_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="sg90_shoulder_elbow_link_modified_sizes.stl" scale="0.001 0.001 0.001" class="collision" />
+          <geom name="upper_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="upper_link_mat" type="mesh" mesh="sg90_shoulder_elbow_link_modified_sizes.stl" scale="0.001 0.001 0.001" class="visual" />
+          <body name="elbow_servo" pos="0.001950 0.000000 0.074400" quat="1.0 0.0 0.0 0.0">
+            <inertial pos="0.000000 0.000000 0.000000" quat="1.0 0.0 0.0 0.0" mass="0.009000" diaginertia="4.913175e-07 7.66155e-07 4.980975e-07" />
+            <geom name="elbow_servo_collision" pos="0 0 0" quat="1 0 0 0" type="box" size="0.01135 0.0061 0.01125" class="collision" />
+            <geom name="elbow_servo_visual" pos="0 0 0" quat="1 0 0 0" material="servo_blue" type="box" size="0.01135 0.0061 0.01125" class="visual" />
+          </body>
+          <body name="forearm_link" pos="-0.013300 0.000000 0.080000" quat="1.0 0.0 0.0 0.0">
+            <joint name="elbow_joint" type="hinge" ref="0.0" class="motor" range="-1.570796 1.570796" axis="1 0 0" />
+            <inertial pos="0.002309 0.001183 0.033885" quat="1.0 0.0 0.0 0.0" mass="0.012920" diaginertia="1.774245528e-05 1.735546238e-05 9.174400258e-07" />
+            <geom name="forearm_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="sg90_forearm.stl" scale="0.001 0.001 0.001" class="collision" />
+            <geom name="forearm_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="forearm_link_mat" type="mesh" mesh="sg90_forearm.stl" scale="0.001 0.001 0.001" class="visual" />
+            <body name="gripper_servo" pos="0.003450 0.000000 0.054400" quat="1.0 0.0 0.0 0.0">
+              <inertial pos="0.000000 0.000000 0.000000" quat="1.0 0.0 0.0 0.0" mass="0.009000" diaginertia="4.913175e-07 7.66155e-07 4.980975e-07" />
+              <geom name="gripper_servo_collision" pos="0 0 0" quat="1 0 0 0" type="box" size="0.01135 0.0061 0.01125" class="collision" />
+              <geom name="gripper_servo_visual" pos="0 0 0" quat="1 0 0 0" material="servo_blue" type="box" size="0.01135 0.0061 0.01125" class="visual" />
+            </body>
+            <body name="jaw_link" pos="0.018800 0.000000 0.060000" quat="1.0 0.0 0.0 0.0">
+              <joint name="gripper_joint" type="hinge" ref="0.0" class="motor" range="0.0 1.047198" axis="1 0 0" />
+              <inertial pos="-0.000309 0.000000 0.015924" quat="1.0 0.0 0.0 0.0" mass="0.008391" diaginertia="5.715771284e-06 5.946691468e-06 6.397856012e-07" />
+              <geom name="jaw_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="sg90_gripper_jaw.stl" scale="0.001 0.001 0.001" class="collision" />
+              <geom name="jaw_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="jaw_link_mat" type="mesh" mesh="sg90_gripper_jaw.stl" scale="0.001 0.001 0.001" class="visual" />
+              <body name="camera_link" pos="0 0 0.035" quat="1.0 0.0 0.0 0.0">
+                <inertial pos="0 0 0" quat="1.0 0.0 0.0 0.0" mass="0.005" diaginertia="1e-06 1e-06 1e-06" />
+                <geom name="camera_link_collision" pos="0 0 0" quat="1 0 0 0" type="box" size="0.0125 0.0125 0.0075" class="collision" />
+                <geom name="camera_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="camera_material" type="box" size="0.0125 0.0125 0.0075" class="visual" />
+                <body name="camera_optical_frame" pos="0 0 0" quat="0.5000000133974483 -0.49999999999999983 0.4999999866025518 -0.49999999999999983" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="base_link_site" pos="0 0 0" quat="1 0 0 0" />
+      <camera name="front_camera" mode="track" fovy="90.0" quat="4.329780281177467e-17 4.329780281177466e-17 0.7071067811865475 0.7071067811865476" pos="0.0 2.0 0.5" />
+      <camera name="side_camera" mode="track" fovy="90.0" quat="-0.5 -0.4999999999999999 0.5 0.5000000000000001" pos="-2.0 0.0 0.5" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="base_rotation_joint_ctrl" joint="base_rotation_joint" class="motor" />
+    <motor name="shoulder_joint_ctrl" joint="shoulder_joint" class="motor" />
+    <motor name="elbow_joint_ctrl" joint="elbow_joint" class="motor" />
+    <motor name="gripper_joint_ctrl" joint="gripper_joint" class="motor" />
+  </actuator>
+
+  <contact>
+    <exclude body1="base_link" body2="base_servo" />
+    <exclude body1="turntable_link" body2="shoulder_servo" />
+    <exclude body1="upper_link" body2="elbow_servo" />
+    <exclude body1="forearm_link" body2="gripper_servo" />
+    <exclude body1="base_link" body2="turntable_link" />
+    <exclude body1="turntable_link" body2="upper_link" />
+    <exclude body1="upper_link" body2="forearm_link" />
+    <exclude body1="forearm_link" body2="jaw_link" />
+    <exclude body1="jaw_link" body2="camera_link" />
+  </contact>
+
+  <sensor>
+    <framepos name="base_link_site_pos" objtype="site" objname="base_link_site" />
+    <framequat name="base_link_site_quat" objtype="site" objname="base_link_site" />
+    <framelinvel name="base_link_site_linvel" objtype="site" objname="base_link_site" />
+    <frameangvel name="base_link_site_angvel" objtype="site" objname="base_link_site" />
+    <velocimeter name="base_link_site_vel" site="base_link_site" />
+  </sensor>
+</mujoco>
